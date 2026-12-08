@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ders Videosu Ekleme</title>
+<meta name="claude:search" content="Raylie Studio CMS'te eğitim paneline yeni ders videosu eklemeyi adım adım gösteren görselli rehber. Ekran görüntüleri üzerinde işaretlenmiş alanlar, her adımın altında kısa açıklamalar ve sorun olursa kontrol listesi var. Kullanım kılavuzu, nasıl yapılır sayfası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday how-to for a non-technical team member, calm and friendly
+   IDEA a printed training handout from Mucizem: warm paper, bronze marks on real screens
+   PICTURE the Eğitim → Bölüm → Ders chain at the top, then each real screenshot with numbered marks
+   COLOUR Mucizem paper #f4efe6, ink #1c1a16, bronze #7a5a1e; marks in gold over the dark screens
+   TYPE Newsreader for titles + Manrope for text (the panel's own pair)
+   LAYOUT one reading column; each step = text beside its screen on wide screens, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#2b2723);--surface:light-dark(#fbf8f2,#36312c);--ink:light-dark(#1c1a16,#efe7d8);--ink2:light-dark(#5d564a,#b8ad98);--line:light-dark(#ddd4c4,#544c43);--accent:light-dark(#7a5a1e,#d4b47a);--soft:light-dark(#ece5d8,#3f3933);--warn:light-dark(#8a3b12,#f0a879);--mark:#e9c46a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,50px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px)}
+h3{font-size:20px}
+p{margin:.5em 0}
+header{padding:clamp(32px,5vw,56px) 0 20px}
+.lead{font-size:18px;color:var(--ink2);max-width:62ch;margin-top:14px}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 8px}
+.node{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;position:relative}
+.node b{display:block;font-family:Newsreader,Georgia,serif;font-size:22px;font-weight:600}
+.node span{color:var(--ink2);font-size:15px}
+.node.here{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.node.here span{color:color-mix(in srgb,var(--bg) 82%,transparent)}
+.node:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:2px;background:var(--line)}
+.chainnote{color:var(--ink2);font-size:15px;margin:10px 0 0}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+nav.toc a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14.5px;background:var(--surface)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start;padding:36px 0;border-top:1px solid var(--line)}
+.num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;margin-bottom:12px}
+.step ol,.step ul{padding-left:1.2em;margin:.6em 0}
+.step li{margin:.35em 0}
+.tip{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15.5px}
+.tip.warn{border-left:4px solid var(--warn)}
+.tip strong{color:var(--ink)}
+figure{margin:0}
+.shot{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#14111a;line-height:0}
+.shot img{width:100%;height:auto;display:block}
+.box{position:absolute;border:3px solid var(--mark);border-radius:9px;box-shadow:0 0 0 9999px rgba(10,8,14,.0)}
+.box i{position:absolute;top:-14px;left:-14px;width:28px;height:28px;border-radius:50%;background:var(--mark);color:#1c1a16;font:700 14px/28px Manrope,sans-serif;text-align:center;font-style:normal;line-height:28px}
+figcaption{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.45}
+.figs{display:grid;gap:18px}
+.keys{display:grid;gap:6px;margin:.6em 0;padding:0;list-style:none}
+.keys li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.keys li i{width:24px;height:24px;border-radius:50%;background:var(--mark);color:#1c1a16;font:700 13px/24px Manrope,sans-serif;text-align:center;font-style:normal;margin-top:2px}
+.check{padding:40px 0 56px;border-top:1px solid var(--line)}
+.checkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--ink2);font-size:15.5px;margin:0}
+footer{color:var(--ink2);font-size:14px;padding:0 0 40px}
+code{font-family:inherit;background:var(--soft);padding:1px 6px;border-radius:6px;white-space:nowrap}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}.checkgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.chain{grid-template-columns:minmax(0,1fr)}.node:not(:last-child)::after{right:auto;left:28px;top:auto;bottom:-12px;width:2px;height:12px}.box i{width:22px;height:22px;line-height:22px;font-size:12px;top:-11px;left:-11px}.box{border-width:2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Eğitim paneline ders videosu ekleme</h1>
+<p class="lead">Raylie Studio'da yeni bir ders açıp videosunu yüklemek beş dakikalık bir iş. Aşağıdaki ekranlar gerçek panelden alındı; sarı işaretli yerler sizin dolduracağınız alanlar.</p>
+<div class="chain" aria-label="Videonun yeri: eğitim, bölüm, ders">
+<div class="node"><b>Eğitim</b><span>Ör. Access The Bars</span></div>
+<div class="node"><b>Bölüm</b><span>Eğitimin içindeki başlık</span></div>
+<div class="node here"><b>Ders</b><span>Video buraya yüklenir</span></div>
+</div>
+<p class="chainnote">Her video bir <strong>derse</strong> yüklenir, her ders bir <strong>bölüme</strong> bağlıdır, bölüm de eğitime bağlıdır. Videonun hangi eğitimde görüneceğini seçtiğiniz bölüm belirler.</p>
+<nav class="toc" aria-label="Adımlar">
+<a href="#adim-1">1. Dersler</a><a href="#adim-2">2. Yeni kayıt</a><a href="#adim-3">3. Ad ve bölüm</a><a href="#adim-4">4. Video ve süre</a><a href="#adim-5">5. Diğer alanlar</a><a href="#adim-6">6. Yayınla</a><a href="#kontrol">Görünmüyorsa</a>
+</nav>
+</header>
+
+<section class="step" id="adim-1">
+<div>
+<span class="num">1</span>
+<h2>Dersler koleksiyonunu açın</h2>
+<p>Studio'ya girin, sol menüden <strong>Koleksiyonlar</strong>'a tıklayın. Açılan kartlardan <strong>Dersler</strong>'i seçin.</p>
+<p>Yeni bir eğitime ilk kez video ekliyorsanız, önce o eğitimin bölümü var mı bakın. Bölüm yoksa önce onu açmanız gerekir; aşağıdaki kutuya bakın.</p>
+</div>
+<figure>
+<div class="shot"><img src="1-koleksiyonlar.jpg" alt="Raylie Studio koleksiyonlar ekranı, Dersler kartı işaretli" width="1008" height="560">
+<span class="box" style="left:34.6%;top:56.3%;width:30.6%;height:41.5%"><i>1</i></span></div>
+<figcaption>Koleksiyonlar ekranı. Dersler kartına tıklayın.</figcaption>
+</figure>
+</section>
+
+<section class="step" id="adim-2">
+<div>
+<span class="num">2</span>
+<h2>Yeni Kayıt'a tıklayın</h2>
+<p>Dersler listesi açılır. Sağ üstteki mor <strong>Yeni Kayıt</strong> düğmesi boş bir ders formu açar.</p>
+<div class="tip">Listenin üstündeki <strong>Yayında / Taslak</strong> sekmeleri, hangi derslerin öğrenciye göründüğünü gösterir. Taslaktaki ders öğrenciye görünmez.</div>
+<div class="tip" id="bolum"><strong>Bölüm yoksa:</strong> Koleksiyonlar → <strong>Bölümler</strong> → <strong>Yeni Kayıt</strong>. Bölüm adını yazın, eğitimi seçin, <strong>Yayınla</strong>'ya basın. Sonra bu adıma dönün.</div>
+</div>
+<div class="figs">
+<figure>
+<div class="shot"><img src="2-dersler.jpg" alt="Dersler listesi, Yeni Kayıt düğmesi işaretli" width="1008" height="583">
+<span class="box" style="left:84%;top:29%;width:13.2%;height:7.8%"><i>2</i></span></div>
+<figcaption>Dersler listesi. Sağ üstte Yeni Kayıt.</figcaption>
+</figure>
+<figure>
+<div class="shot"><img src="0-bolumler.jpg" alt="Bölümler listesi, Yeni Kayıt düğmesi işaretli" width="1008" height="583">
+<span class="box" style="left:84%;top:29%;width:13.2%;height:7.8%"><i>+</i></span></div>
+<figcaption>Yalnızca bölüm yoksa: Bölümler ekranı, aynı yerde Yeni Kayıt.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="step" id="adim-3">
+<div>
+<span class="num">3</span>
+<h2>Ders adını yazın, bölümü seçin</h2>
+<ul class="keys">
+<li><i>A</i><span><strong>Ders adı:</strong> Öğrencinin listede göreceği ad. "Video" yerine konuyu yazın, ör. <code>3. Gün – Nefes Teknikleri</code>.</span></li>
+<li><i>B</i><span><strong>Bölüm:</strong> Açılan listeden dersin gireceği bölümü seçin. Ders, bu bölümün bağlı olduğu eğitimde görünür.</span></li>
+</ul>
+<div class="tip warn">Bölüm listesinde yalnızca bölüm adları yazar, eğitim adı yazmaz. Listede iki ayrı <strong>"Video"</strong> bölümü var; seçerken doğru eğitime ait olandan emin olun.</div>
+</div>
+<figure>
+<div class="shot"><img src="3-form-ust.jpg" alt="Yeni ders formunun üst kısmı: ders adı ve bölüm alanları işaretli" width="654" height="639">
+<span class="box" style="left:39.2%;top:39.6%;width:52.6%;height:7.6%"><i>A</i></span>
+<span class="box" style="left:39.2%;top:54.2%;width:52.6%;height:7.6%"><i>B</i></span></div>
+<figcaption>Yeni ders formu. Yıldızlı alanlar zorunlu.</figcaption>
+</figure>
+</section>
+
+<section class="step" id="adim-4">
+<div>
+<span class="num">4</span>
+<h2>Videoyu yükleyin, süresini yazın</h2>
+<ul class="keys">
+<li><i>C</i><span><strong>Ders videosu:</strong> Dosyayı kutunun içine sürükleyin ya da kutuya tıklayıp seçin. MP4, MOV ve WEBM olur. Video gizli depolanır; yalnızca eğitime kayıtlı öğrenciler izleyebilir.</span></li>
+<li><i>D</i><span><strong>Sıkıştırmadan yükle:</strong> Normalde <strong>boş bırakın</strong>. İşaretlerseniz dosya sıkıştırılmaz ve çok daha büyük olur.</span></li>
+<li><i>E</i><span><strong>Video süresi:</strong> Dakika:saniye yazın, ör. <code>12:30</code>. Bir saatten uzunsa <code>01:04:00</code>. Süre kabaca doğru olsun yeter; panel gerçek süreyi videonun kendisinden okur.</span></li>
+</ul>
+<div class="tip warn">Yükleme sürerken sayfayı kapatmayın, başka sayfaya geçmeyin. Büyük videolarda birkaç dakika sürebilir; yükleme bitince dosyanın adı kutuda görünür.</div>
+</div>
+<div class="figs">
+<figure>
+<div class="shot"><img src="4-form-video.jpg" alt="Video yükleme kutusu, sıkıştırma seçeneği ve video süresi alanı işaretli" width="654" height="639">
+<span class="box" style="left:39.2%;top:22%;width:52.6%;height:24.2%"><i>C</i></span>
+<span class="box" style="left:39.2%;top:46%;width:44%;height:4.6%"><i>D</i></span>
+<span class="box" style="left:39.2%;top:55.2%;width:52.6%;height:7.6%"><i>E</i></span></div>
+<figcaption>Boş video kutusu ve süre alanı.</figcaption>
+</figure>
+<figure>
+<div class="shot"><img src="6-dolu-ders.jpg" alt="Videosu yüklenmiş bir ders: dosya adı, boyutu, Önizle ve Dosyayı değiştir düğmeleri" width="654" height="583">
+<span class="box" style="left:39.2%;top:39.4%;width:52.6%;height:26.4%"><i>✓</i></span></div>
+<figcaption>Yükleme bitince böyle görünür: dosya adı, boyutu, Önizle ve Dosyayı değiştir.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="step" id="adim-5">
+<div>
+<span class="num">5</span>
+<h2>İsteğe bağlı alanlar</h2>
+<p>Bunları boş bırakabilirsiniz:</p>
+<ul class="keys">
+<li><i>F</i><span><strong>Ders açıklaması:</strong> Videonun altında görünen kısa not.</span></li>
+<li><i>G</i><span><strong>İsteğe bağlı ders:</strong> "Evet" yaparsanız ders ilerlemeye ve sertifikaya sayılmaz. Ek, canlı yayın tekrarı gibi dersler için.</span></li>
+<li><i>H</i><span><strong>Sıra:</strong> Bölümün içindeki sırası. Küçük sayı önce gelir (1, 2, 3…).</span></li>
+</ul>
+<p>Formun altındaki <strong>Yayın ayarları</strong> bölümüne dokunmanız gerekmez.</p>
+</div>
+<figure>
+<div class="shot"><img src="5-form-alt.jpg" alt="Formun alt kısmı: ders açıklaması, isteğe bağlı ders ve sıra alanları işaretli" width="654" height="639">
+<span class="box" style="left:39.2%;top:3.2%;width:52.6%;height:20%"><i>F</i></span>
+<span class="box" style="left:38.8%;top:29.6%;width:8.2%;height:5.8%"><i>G</i></span>
+<span class="box" style="left:39.2%;top:46.6%;width:34.6%;height:8.6%"><i>H</i></span></div>
+<figcaption>Formun alt kısmı.</figcaption>
+</figure>
+</section>
+
+<section class="step" id="adim-6">
+<div>
+<span class="num">6</span>
+<h2>Yayınla'ya basın</h2>
+<p>Ekranın altındaki çubukta iki düğme var:</p>
+<ul>
+<li><strong>Yayınla:</strong> Ders öğrencilere açılır. Normalde bunu kullanın.</li>
+<li><strong>Taslak kaydet:</strong> Ders kaydedilir ama öğrenciler görmez. Hazır değilse kullanın; sonra açıp Yayınla'ya basarsınız.</li>
+</ul>
+<div class="tip">Yayındaki bir dersi sonradan düzeltirseniz düğmenin adı <strong>Değişiklikleri yayınla</strong> olur ve değişiklik hemen öğrenciye yansır.</div>
+</div>
+<figure>
+<div class="shot"><img src="3-form-ust.jpg" alt="Formun altındaki Taslak kaydet ve Yayınla düğmeleri işaretli" width="654" height="639">
+<span class="box" style="left:75.4%;top:86.8%;width:17.8%;height:7.8%"><i>6</i></span></div>
+<figcaption>Alttaki çubuk: Taslak kaydet ve Yayınla.</figcaption>
+</figure>
+</section>
+
+<section class="check" id="kontrol">
+<h2>Ders öğrencide görünmüyorsa</h2>
+<p class="lead" style="margin-top:8px">Yayınladıktan sonra birkaç dakika içinde öğrenci panelinde görünür. Görünmüyorsa sırayla şunlara bakın:</p>
+<div class="checkgrid">
+<div class="card"><h3>Yayında mı?</h3><p>Dersler listesinde dersin yanında yeşil <strong>Yayında</strong> yazmalı. Taslak yazıyorsa dersi açıp Yayınla'ya basın.</p></div>
+<div class="card"><h3>Doğru bölümde mi?</h3><p>Dersi açın, Bölüm alanına bakın. Yanlış eğitimin bölümü seçildiyse düzeltip Değişiklikleri yayınla'ya basın.</p></div>
+<div class="card"><h3>Öğrenci eğitime ekli mi?</h3><p>Yönetim paneli → Eğitimler → ilgili eğitim → <strong>Öğrenciler</strong>. Öğrenci listede yoksa oradan ekleyin.</p></div>
+</div>
+</section>
+
+<footer>Ekran görüntüleri Aralık 2026'da Raylie Studio'dan alındı. Takıldığınız bir yer olursa Raylie'ye yazın.</footer>
+</div>
+</body>
+</html>
